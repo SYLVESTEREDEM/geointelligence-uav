@@ -1,159 +1,25 @@
-import { useCallback, useEffect, useState } from "react";
-import { Activity, ArrowUpRight, Database, Layers3, MapPin, Plus, RadioTower, RefreshCw, ShieldCheck } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Activity, ArrowUpRight, Box, Check, CircleAlert, Database, Eye, EyeOff, Layers3, MapPin, Plus, RadioTower, RefreshCw, RotateCcw, ShieldCheck, Waypoints } from "lucide-react";
 import { api, Project, Summary } from "./api";
+import type { LayerKey, Layers } from "./DigitalTwinScene";
 
-const emptySummary: Summary = {
-  projects: 0, sites: 0, missions: 0, observations: 0, validated_observations: 0
-};
+const DigitalTwinScene = lazy(() => import("./DigitalTwinScene"));
+
+const emptySummary: Summary = { projects: 0, sites: 0, missions: 0, observations: 0, validated_observations: 0 };
+const initialLayers: Layers = { terrain: true, aquifer: true, boreholes: true, water: true, flightPath: true };
+function LayerToggle({ label, layer, layers, setLayers }: { label: string; layer: LayerKey; layers: Layers; setLayers: React.Dispatch<React.SetStateAction<Layers>> }) { const active = layers[layer]; return <button className={`layer-toggle ${active ? "active" : ""}`} onClick={() => setLayers((current) => ({ ...current, [layer]: !current[layer] }))} aria-pressed={active}><span className="toggle-dot" />{label}{active ? <Eye size={13} /> : <EyeOff size={13} />}</button>; }
 
 function App() {
-  const [summary, setSummary] = useState<Summary>(emptySummary);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const [nextSummary, nextProjects] = await Promise.all([api.summary(), api.projects()]);
-      setSummary(nextSummary);
-      setProjects(nextProjects);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not connect to the API.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { void refresh(); }, [refresh]);
-
-  async function createProject(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (name.trim().length < 2) {
-      setError("Project name must contain at least two characters.");
-      return;
-    }
-    setSaving(true);
-    setError("");
-    setNotice("");
-    try {
-      await api.createProject(name.trim(), description.trim());
-      setName("");
-      setDescription("");
-      setNotice("Investigation project created.");
-      await refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Project could not be created.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  const metrics = [
-    { label: "Projects", value: summary.projects, icon: Layers3, tone: "blue" },
-    { label: "Survey sites", value: summary.sites, icon: MapPin, tone: "teal" },
-    { label: "Missions", value: summary.missions, icon: RadioTower, tone: "violet" },
-    { label: "Observations", value: summary.observations, icon: Database, tone: "amber" }
-  ];
-
-  return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-mark"><Activity size={21} /></div>
-          <div><strong>GEOINTELLIGENCE</strong><span>UAV RESEARCH PLATFORM</span></div>
-        </div>
-        <div className="nav-label">WORKSPACE</div>
-        <div className="nav-item active"><Layers3 size={17} /> Overview</div>
-        <div className="nav-item"><MapPin size={17} /> Investigation sites <span className="soon">NEXT</span></div>
-        <div className="nav-item"><RadioTower size={17} /> Flight missions <span className="soon">NEXT</span></div>
-        <div className="nav-item"><Database size={17} /> Data & observations <span className="soon">NEXT</span></div>
-        <div className="sidebar-bottom">
-          <div className="status-dot" />
-          <div><b>Local environment</b><span>Development mode · v0.1.0</span></div>
-        </div>
-      </aside>
-
-      <main className="main">
-        <header className="topbar">
-          <div><span className="eyebrow">RESEARCH WORKSPACE / OVERVIEW</span><h1>Environmental intelligence</h1></div>
-          <button className="icon-button" onClick={() => void refresh()} title="Refresh data"><RefreshCw size={17} /></button>
-        </header>
-
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="live-label"><span /> RESEARCH PLATFORM ONLINE</div>
-            <h2>Understand the landscape.<br /><em>Reveal what lies beneath.</em></h2>
-            <p>Bring UAV observations, geological information and groundwater measurements into one traceable intelligence workspace.</p>
-            <div className="hero-tags"><span>UAV DATA</span><span>GEOAI</span><span>GROUNDWATER</span><span>DIGITAL TWIN</span></div>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="globe"><div className="globe-grid" /><div className="globe-core" /></div>
-            <div className="coordinate coord-a">53.2000° N<br />3.0000° W</div>
-            <div className="coordinate coord-b">SPATIAL DATA<br />ENGINE</div>
-          </div>
-        </section>
-
-        {error && <div className="alert error">{error}</div>}
-        {notice && <div className="alert success">{notice}</div>}
-
-        <section className="section-heading">
-          <div><span className="eyebrow">SYSTEM SNAPSHOT</span><h3>Research activity</h3></div>
-          <span className="muted">{loading ? "Updating…" : "Live from local database"}</span>
-        </section>
-        <section className="metrics">
-          {metrics.map((metric) => {
-            const Icon = metric.icon;
-            return <article className="metric-card" key={metric.label}>
-              <div className={`metric-icon ${metric.tone}`}><Icon size={19} /></div>
-              <span>{metric.label}</span><strong>{loading ? "—" : metric.value}</strong>
-              <small>Recorded in this workspace</small>
-            </article>;
-          })}
-        </section>
-
-        <section className="content-grid">
-          <article className="panel create-panel">
-            <div className="panel-heading"><div><span className="eyebrow">GET STARTED</span><h3>New investigation</h3></div><div className="panel-symbol"><Plus size={18} /></div></div>
-            <p className="panel-description">Create a research project to organise its survey sites, missions and environmental observations.</p>
-            <form onSubmit={createProject}>
-              <label htmlFor="project-name">Project name</label>
-              <input id="project-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Dee Catchment Groundwater Study" maxLength={160} required />
-              <label htmlFor="project-description">Description <span>OPTIONAL</span></label>
-              <textarea id="project-description" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Research question, location and intended outcomes…" rows={3} />
-              <button className="primary-button" type="submit" disabled={saving}>{saving ? "Creating…" : "Create investigation"} <ArrowUpRight size={16} /></button>
-            </form>
-          </article>
-
-          <article className="panel projects-panel">
-            <div className="panel-heading"><div><span className="eyebrow">YOUR WORK</span><h3>Recent projects</h3></div><span className="count-pill">{projects.length} TOTAL</span></div>
-            {projects.length === 0 && !loading ? (
-              <div className="empty-state"><div><Layers3 size={22} /></div><b>No investigations yet</b><span>Create your first project to begin organising research data.</span></div>
-            ) : (
-              <div className="project-list">
-                {projects.slice(0, 6).map((project) => (
-                  <div className="project-row" key={project.id}>
-                    <div className="project-icon"><MapPin size={17} /></div>
-                    <div className="project-info"><b>{project.name}</b><span>{project.description || "No description added"}</span></div>
-                    <span className="project-status">ACTIVE</span>
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="panel-foot"><ShieldCheck size={15} /> Project records are stored in your local database.</div>
-          </article>
-        </section>
-
-        <footer><span>GEOINTELLIGENCE UAV <b>v0.1.0</b></span><span>OPEN RESEARCH SOFTWARE · BUILT FOR REPRODUCIBILITY</span></footer>
-      </main>
-    </div>
-  );
+  const [summary, setSummary] = useState<Summary>(emptySummary); const [projects, setProjects] = useState<Project[]>([]); const [name, setName] = useState(""); const [description, setDescription] = useState(""); const [loading, setLoading] = useState(true); const [saving, setSaving] = useState(false); const [error, setError] = useState(""); const [notice, setNotice] = useState(""); const [layers, setLayers] = useState<Layers>(initialLayers); const [preset, setPreset] = useState("Combined"); const [exaggeration, setExaggeration] = useState(1.25); const activeView = "Digital twin"; const [apiState, setApiState] = useState<"loading" | "connected" | "disconnected">("loading");
+  const refresh = useCallback(async () => { setLoading(true); setApiState("loading"); setError(""); try { const [nextSummary, nextProjects] = await Promise.all([api.summary(), api.projects()]); setSummary(nextSummary); setProjects(nextProjects); setApiState("connected"); } catch (err) { setApiState("disconnected"); setError(err instanceof Error ? err.message : "Could not connect to the API."); } finally { setLoading(false); } }, []); useEffect(() => { void refresh(); }, [refresh]);
+  async function createProject(event: React.FormEvent<HTMLFormElement>) { event.preventDefault(); if (name.trim().length < 2) { setError("Project name must contain at least two characters."); return; } setSaving(true); setError(""); setNotice(""); try { await api.createProject(name.trim(), description.trim()); setName(""); setDescription(""); setNotice("Investigation project created."); await refresh(); } catch (err) { setError(err instanceof Error ? err.message : "Project could not be created."); } finally { setSaving(false); } }
+  function applyPreset(next: string) { setPreset(next); if (next === "Combined") setLayers(initialLayers); if (next === "Terrain") setLayers({ terrain: true, aquifer: false, boreholes: false, water: true, flightPath: false }); if (next === "Groundwater") setLayers({ terrain: true, aquifer: true, boreholes: true, water: true, flightPath: false }); }
+  const metrics = [{ label: "Projects", value: summary.projects, icon: Layers3 }, { label: "Survey sites", value: summary.sites, icon: MapPin }, { label: "Flight missions", value: summary.missions, icon: RadioTower }, { label: "Observations", value: summary.observations, icon: Database }];
+  return <div className="app-shell"><aside className="sidebar"><div className="brand"><div className="brand-mark"><Activity size={20} /></div><div><strong>GEOINTELLIGENCE</strong><span>UAV RESEARCH PLATFORM</span></div></div><div className="nav-label">WORKSPACE</div>{[{ label: "Digital twin", icon: Box }, { label: "Overview", icon: Layers3 }, { label: "Investigation sites", icon: MapPin }, { label: "Flight missions", icon: RadioTower }, { label: "Data & observations", icon: Database }].map(({ label, icon: Icon }) => <button className={`nav-item ${activeView === label ? "active" : ""}`} key={label} disabled={label !== "Digital twin"}><Icon size={16} />{label}{label !== "Digital twin" && label !== "Overview" && <span className="soon">NEXT</span>}</button>)}<div className="sidebar-bottom"><span className={`status-dot ${apiState === "disconnected" ? "offline" : ""}`} /><div><b>Local environment</b><span>{apiState === "connected" ? "API connected" : apiState === "loading" ? "Connecting to API…" : "API offline"} · v0.2.0</span></div></div></aside>
+    <main className="main"><header className="topbar"><div><span className="eyebrow">RESEARCH WORKSPACE / {activeView.toUpperCase()}</span><h1>Environmental intelligence</h1></div><button className="icon-button" onClick={() => void refresh()} title="Refresh data"><RefreshCw size={16} /></button></header><section className="workspace-intro"><div><div className="live-label"><span /> RESEARCH PLATFORM ONLINE</div><h2>Read the terrain.<br /><em>Trace the unseen.</em></h2><p>A field-to-model workspace for UAV observations, geological context and groundwater evidence — kept traceable from capture to interpretation.</p></div><div className="intro-meta"><span>STUDY AREA / ILLUSTRATIVE</span><strong>DEE CATCHMENT · UK</strong><span>MODEL RELEASE / DEMO 02</span></div></section>{(error || notice) && <div className={`alert ${error ? "error" : "success"}`}>{error || notice}</div>}
+      <section className="section-heading"><div><span className="eyebrow">DIGITAL TWIN / CONCEPT SCENE</span><h3>Catchment intelligence model</h3></div><span className="muted">{loading ? "Syncing local database…" : "API snapshot loaded / scene remains illustrative"}</span></section><section className="twin-layout"><article className="twin-panel"><div className="scene-toolbar"><div className="preset-group">{["Combined", "Terrain", "Groundwater"].map((item) => <button className={preset === item ? "selected" : ""} key={item} onClick={() => applyPreset(item)}>{item}</button>)}</div><button className="reset-button" onClick={() => { setLayers(initialLayers); setPreset("Combined"); }}><RotateCcw size={13} /> Reset view</button></div><div className="scene-stage"><Suspense fallback={<div className="scene-loading">Loading 3D study model…</div>}><DigitalTwinScene layers={layers} exaggeration={exaggeration} /></Suspense><div className="scene-badge"><span className="pulse" /> CONCEPT / DEMO SCENE</div><div className="scene-coordinate">53° 12′ 00″ N<br />003° 00′ 00″ W</div></div><div className="layer-bar"><span className="eyebrow">VISIBLE LAYERS</span>{([['terrain', 'Terrain'], ['aquifer', 'Aquifer surface'], ['boreholes', 'Boreholes'], ['water', 'Surface water'], ['flightPath', 'Flight path']] as [LayerKey, string][]).map(([layer, label]) => <LayerToggle key={layer} layer={layer} label={label} layers={layers} setLayers={setLayers} />)}</div></article><aside className="inspector"><div className="panel-heading"><div><span className="eyebrow">MODEL INSPECTOR / ILLUSTRATIVE DEMO</span><h3>Selected demo study area</h3></div><Waypoints size={17} color="#73d4c4" /></div><div className="confidence"><div><span>ILLUSTRATIVE MODEL CONFIDENCE</span><strong>78<span>%</span></strong></div><div className="confidence-track"><i /></div><small>Moderate · derived surfaces require field validation</small></div><div className="legend"><span className="eyebrow">EVIDENCE LEGEND / DEMO</span><div><i className="legend-dot measured" /><span><b>Measured</b> Direct sensor or survey observation</span></div><div><i className="legend-dot interpreted" /><span><b>Interpreted</b> Modelled / illustrative surface</span></div></div><dl className="data-list"><div><dt>REFERENCE / SAMPLE</dt><dd>DC-07 / Upper Dee</dd></div><div><dt>ELEVATION / SAMPLE</dt><dd>184.6 m ASL</dd></div><div><dt>DEPTH MODEL</dt><dd>0 — 42 m BGL</dd></div><div><dt>DEMO TIMESTAMP</dt><dd>29 NOV 2026 · 07:42</dd></div></dl><div className="inspector-note"><CircleAlert size={14} /><span>UAV imagery does not see underground water. Aquifer geometry shown here is interpreted from combined evidence and is explicitly illustrative.</span></div></aside></section>
+      <section className="evidence-strip"><div className="evidence-title"><span className="eyebrow">EVIDENCE RAIL / ILLUSTRATIVE DEMO</span><strong>Sample signal quality</strong></div>{[["green", Check, "ACQUISITION", "Sample / 3 missions"], ["blue", RadioTower, "SENSOR MIX", "Sample / RGB / multispectral"], ["amber", Activity, "UNCERTAINTY", "Sample / +/- 4.8 m"], ["coral", ShieldCheck, "PROVENANCE", "Sample / provenance pattern"]].map(([tone, Icon, label, value]) => { const EvidenceIcon = Icon as typeof Check; return <div key={label as string}><span className={`evidence-icon ${tone}`}><EvidenceIcon size={14} /></span><span><b>{label as string}</b><small>{value as string}</small></span></div>; })}</section>
+      <section className="section-heading snapshot-heading"><div><span className="eyebrow">SYSTEM SNAPSHOT</span><h3>Research activity</h3></div><span className="muted">Live from local database</span></section><section className="metrics">{metrics.map(({ label, value, icon: Icon }) => <article className="metric-card" key={label}><div className="metric-icon"><Icon size={17} /></div><span>{label}</span><strong>{loading ? "—" : value}</strong><small>Recorded in this workspace</small></article>)}</section>
+      <section className="lower-grid"><article className="panel create-panel"><div className="panel-heading"><div><span className="eyebrow">GET STARTED</span><h3>New investigation</h3></div><div className="panel-symbol"><Plus size={17} /></div></div><p className="panel-description">Create a research project to organise its survey sites, missions and environmental observations.</p><form onSubmit={createProject}><label htmlFor="project-name">Project name</label><input id="project-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Dee Catchment Groundwater Study" maxLength={160} required /><label htmlFor="project-description">Description <span>OPTIONAL</span></label><textarea id="project-description" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Research question, location and intended outcomes…" rows={3} /><button className="primary-button" type="submit" disabled={saving}>{saving ? "Creating…" : "Create investigation"}<ArrowUpRight size={15} /></button></form></article><article className="panel projects-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR WORK</span><h3>Recent projects</h3></div><span className="count-pill">{projects.length} TOTAL</span></div>{projects.length === 0 && !loading ? <div className="empty-state"><div><Layers3 size={20} /></div><b>No investigations yet</b><span>Illustrative twin remains available while you create your first project.</span></div> : <div className="project-list">{projects.slice(0, 5).map((project) => <div className="project-row" key={project.id}><div className="project-icon"><MapPin size={15} /></div><div className="project-info"><b>{project.name}</b><span>{project.description || "No description added"}</span></div><span className="project-status">ACTIVE</span></div>)}</div>}<div className="panel-foot"><ShieldCheck size={14} /> Project records are stored in your local database.</div></article></section><div className="depth-control"><span className="eyebrow">VERTICAL EXAGGERATION</span><input type="range" min="0.7" max="2" step="0.05" value={exaggeration} onChange={(e) => setExaggeration(Number(e.target.value))} /><b>{exaggeration.toFixed(2)}×</b></div><footer><span>GEOINTELLIGENCE UAV <b>v0.2.0</b></span><span>OPEN RESEARCH SOFTWARE · BUILT FOR REPRODUCIBILITY</span></footer></main></div>;
 }
-
 export default App;

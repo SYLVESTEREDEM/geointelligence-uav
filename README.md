@@ -10,6 +10,7 @@ An open-source, local-first platform for UAV-supported environmental and groundw
 - Projects, survey sites, missions and observations.
 - Input validation and basic summary metrics.
 - React + TypeScript + Vite dashboard.
+- Interactive procedural 3D digital-twin preview with terrain, interpreted aquifer surface, boreholes, surface water and UAV flight-path layers.
 - Pytest API tests.
 - Docker Compose for local API development.
 
@@ -61,6 +62,8 @@ npm run dev
 ```
 
 Open the local URL printed by Vite (normally http://localhost:5173).
+
+The dashboard opens on the **Digital twin** workspace. The scene is a local, illustrative preview designed to work without map-tile credentials. Use the preset controls, layer toggles, orbit interaction and vertical-exaggeration slider to explore the terrain and interpreted subsurface context. It is not surveyed geology and does not claim that UAV imagery directly detects groundwater.
 
 ## 4. Run backend tests
 
