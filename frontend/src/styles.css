@@ -31,3 +31,6 @@
   .scene-stage{height:290px}
   .alert{margin-top:5px;padding:5px 8px;font-size:9px}
 }
+.scene-actions{display:flex;align-items:center;gap:3px}.pick-button{display:flex;align-items:center;gap:6px;border:1px solid #315260;background:#102432;color:#8faab7;font:10px 'DM Mono';padding:7px 9px}.pick-button:hover,.pick-button.active{color:#071e20;background:#73d4c4;border-color:#73d4c4}.scene-stage.picking{outline:1px solid #73d4c4;outline-offset:-1px}.selection-readout{display:grid;gap:10px;padding:14px 0;border-bottom:1px solid #1c3444}.selection-readout div{display:flex;justify-content:space-between;gap:8px}.selection-readout span{font:9px 'DM Mono';color:#7691a2}.selection-readout strong{font:10px 'DM Mono';color:#bfe8df;text-align:right}.selection-readout button{justify-self:start;border:1px solid #604a36;background:#2c241e;color:#f0bd7a;padding:7px 9px;font:9px 'DM Mono'}.selection-empty{display:flex;gap:8px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #1c3444;color:#8da4ae;font-size:10px;line-height:1.5}.selection-empty svg{color:#73d4c4;flex-shrink:0}.selection-empty b{color:#bfe8df;font-weight:500}
+@media(max-width:700px){.scene-actions{gap:0}.pick-button{font-size:8px;padding:6px 5px}.selection-readout{gap:7px}}
+.scene-stage.picking{outline:1px solid #73d4c4;outline-offset:-1px}.scene-stage.picking canvas{cursor:crosshair}

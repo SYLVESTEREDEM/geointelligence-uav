@@ -10,7 +10,8 @@ An open-source, local-first platform for UAV-supported environmental and groundw
 - Projects, survey sites, missions and observations.
 - Input validation and basic summary metrics.
 - React + TypeScript + Vite dashboard.
-- Interactive procedural 3D digital-twin preview with terrain, interpreted aquifer surface, boreholes, surface water and UAV flight-path layers.
+- Interactive real-Earth 3D digital-twin preview using bundled Natural Earth 1:10m country geometry, with painterly terrain styling, atmosphere, interpreted aquifer surface, boreholes, surface water and UAV flight-path layers.
+- Globe orbit and near-surface zoom, plus a Pick section mode that returns latitude/longitude bounds, approximate area and attaches the chosen section to a new investigation.
 - Pytest API tests.
 - Docker Compose for local API development.
 
@@ -63,7 +64,9 @@ npm run dev
 
 Open the local URL printed by Vite (normally http://localhost:5173).
 
-The dashboard opens on the **Digital twin** workspace. The scene is a local, illustrative preview designed to work without map-tile credentials. Use the preset controls, layer toggles, orbit interaction and vertical-exaggeration slider to explore the terrain and interpreted subsurface context. It is not surveyed geology and does not claim that UAV imagery directly detects groundwater.
+The dashboard opens on the **Digital twin** workspace. The globe uses bundled Natural Earth country boundaries, so the real continents remain available without map-tile credentials or remote imagery. Use orbit drag and the mouse wheel to rotate and zoom toward the surface. Activate **Pick section**, then click-drag a visible region to create an investigation box; the selected bounds and area are appended to the project description. The environmental evidence overlays remain local illustrative demo data until real survey datasets are ingested. This is not surveyed geology and does not claim that UAV imagery directly detects groundwater.
+
+The bundled `countries-10m.json` asset is redistributed through the `world-atlas` package from [Natural Earth](https://www.naturalearthdata.com/) data. See the package licence and attribution in `frontend/node_modules/world-atlas` during development.
 
 ## 4. Run backend tests
 
