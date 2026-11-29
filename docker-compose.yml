@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/geointelligence.db
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - geointelligence_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  geointelligence_data:
