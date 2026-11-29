@@ -34,3 +34,47 @@
 .scene-actions{display:flex;align-items:center;gap:3px}.pick-button{display:flex;align-items:center;gap:6px;border:1px solid #315260;background:#102432;color:#8faab7;font:10px 'DM Mono';padding:7px 9px}.pick-button:hover,.pick-button.active{color:#071e20;background:#73d4c4;border-color:#73d4c4}.scene-stage.picking{outline:1px solid #73d4c4;outline-offset:-1px}.selection-readout{display:grid;gap:10px;padding:14px 0;border-bottom:1px solid #1c3444}.selection-readout div{display:flex;justify-content:space-between;gap:8px}.selection-readout span{font:9px 'DM Mono';color:#7691a2}.selection-readout strong{font:10px 'DM Mono';color:#bfe8df;text-align:right}.selection-readout button{justify-self:start;border:1px solid #604a36;background:#2c241e;color:#f0bd7a;padding:7px 9px;font:9px 'DM Mono'}.selection-empty{display:flex;gap:8px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #1c3444;color:#8da4ae;font-size:10px;line-height:1.5}.selection-empty svg{color:#73d4c4;flex-shrink:0}.selection-empty b{color:#bfe8df;font-weight:500}
 @media(max-width:700px){.scene-actions{gap:0}.pick-button{font-size:8px;padding:6px 5px}.selection-readout{gap:7px}}
 .scene-stage.picking{outline:1px solid #73d4c4;outline-offset:-1px}.scene-stage.picking canvas{cursor:crosshair}
+/* Command-center iteration */
+:root{--violet:#9a7cff;--deep:#06111d;--panel2:#0b1a29}
+body{background:#050f19}
+.app-shell{background:radial-gradient(ellipse at 62% 9%,#123649 0,transparent 38%),#050f19}
+.sidebar{width:224px;background:#050e18e8;border-right-color:#183040;padding:22px 14px}
+.brand{padding-bottom:34px}.brand-mark{border-color:#318b83;background:#092c31}.nav-item{height:40px}.main{max-width:1540px;padding:20px 30px 24px}.topbar{margin-bottom:16px}.topbar h1{font-size:21px}.topbar-readout{display:flex;align-items:center;gap:14px;font:9px 'DM Mono';letter-spacing:1px;color:#7691a0}.topbar-readout strong{display:flex;align-items:center;gap:6px;color:#7edfc7;font-weight:500}.topbar-readout i{width:6px;height:6px;border-radius:50%;background:#58d4ae;box-shadow:0 0 8px #58d4ae}.mission-strip{border-block:1px solid #1d4251;background:linear-gradient(90deg,#0a2535,#0d2032 65%,#102b35);min-height:70px;display:flex;align-items:center;justify-content:space-between;padding:13px 18px;margin-bottom:15px;position:relative;overflow:hidden}.mission-strip:after{content:"";position:absolute;right:12%;top:-80px;width:220px;height:220px;border:1px solid #4bc1b333;border-radius:50%;box-shadow:0 0 0 24px #4bc1b312,0 0 0 48px #4bc1b308}.mission-strip>div{position:relative;z-index:1}.mission-strip strong{display:block;font:700 16px Manrope;letter-spacing:.3px;margin-top:5px}.mission-strip strong em{font-style:normal;color:#7edfc9}.mission-strip small{display:block;color:#718c9c;font-size:9px;margin-top:4px}.mission-stats{display:flex;gap:22px;margin-right:18px;color:#6f8e9d;font:9px 'DM Mono';letter-spacing:.8px}.mission-stats b{display:block;color:#c2d8d9;font-weight:500;margin-top:5px}.section-heading{margin:14px 0 8px}.section-heading h3{font-size:15px}.twin-layout{grid-template-columns:minmax(0,1.7fr) minmax(288px,.62fr);gap:11px}.twin-panel,.inspector{background:rgba(7,19,31,.94)}.scene-toolbar{height:49px;padding:0 11px}.mode-switcher{display:flex;gap:2px}.mode-switcher button{display:flex;align-items:center;gap:5px;border:1px solid transparent;background:transparent;color:#7895a4;padding:7px 9px;font:9px 'DM Mono'}.mode-switcher button:hover{color:#b8eadd;border-color:#285663}.mode-switcher button.selected{background:#193c48;color:#a8ece0;border-color:#3b7e78;box-shadow:inset 0 -2px 0 #72d4c4}.scene-stage{height:570px;background:radial-gradient(circle at 50% 45%,#164c5c 0,#092536 36%,#040f1b 74%)}.scene-stage:after{content:"";position:absolute;inset:11% 22%;border:1px solid #81d9cc14;border-radius:50%;box-shadow:0 0 0 20px #81d9cc06,0 0 0 42px #81d9cc04;pointer-events:none}.scene-stage canvas{position:relative;z-index:1}.scene-badge,.scene-coordinate,.orbit-readout{z-index:2}.orbit-readout{position:absolute;right:13px;top:14px;display:grid;grid-template-columns:auto auto;gap:6px 12px;background:#071722d9;border:1px solid #254753;padding:8px 10px;font:8px 'DM Mono';letter-spacing:.8px;color:#6e9ca0}.orbit-readout b{color:#c6e1d9;font-weight:500;text-align:right}.layer-bar{padding:9px 11px}.layer-toggle{padding:5px 7px;font-size:9px}.inspector{padding:15px}.dock-group{padding:13px 0 8px;border-bottom:1px solid #1c3444}.dock-heading{display:flex;justify-content:space-between;font:9px 'DM Mono';letter-spacing:1px;color:#778f9f}.dock-heading b{color:#6bcebb;font-weight:500}.signal-row{display:flex;align-items:center;gap:8px;margin-top:10px;color:#a2b6bd;font-size:10px}.signal-row b{margin-left:auto;font:8px 'DM Mono';color:#78a2aa}.signal-dot{width:6px;height:6px;border-radius:50%;box-shadow:0 0 8px currentColor}.signal-dot.cyan{color:#70dbd0;background:currentColor}.signal-dot.amber{color:#e8b565;background:currentColor}.signal-dot.violet{color:#a07eff;background:currentColor}.assistant{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid #1c3444}.assistant-mark{width:25px;height:25px;display:grid;place-items:center;color:#b99eff;background:#30255a;border:1px solid #6853a0}.assistant p{font-size:10px;line-height:1.45;color:#9bb2bb;margin:7px 0 0}.inspector-note{margin-top:10px}.evidence-strip{margin-top:11px}.timeline{display:flex;align-items:center;gap:13px;border:1px solid var(--line);background:rgba(12,28,42,.92);padding:10px 14px;margin-top:11px}.timeline strong{display:block;font:11px Manrope;margin-top:3px}.timeline-track{height:4px;flex:1;min-width:120px;background:#1c3542;position:relative}.timeline-track i{display:block;width:58%;height:100%;background:#72d4c4;box-shadow:0 0 9px #72d4c4}.timeline-track span{position:absolute;top:9px;font:8px 'DM Mono';color:#668191}.timeline-track span:nth-of-type(1){left:0}.timeline-track span:nth-of-type(2){left:50%}.timeline-track span:nth-of-type(3){right:0}.timeline>svg{color:#77bdb5}.timeline>b{font:9px 'DM Mono';color:#9edbd0;white-space:nowrap}.snapshot-heading{margin-top:18px}
+@media(max-width:1080px){.scene-stage{height:500px}.twin-layout{grid-template-columns:1fr}.inspector{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.inspector .panel-heading,.dock-group,.assistant,.inspector-note{grid-column:1/-1}}
+@media(max-width:900px){
+  .sidebar{display:none}
+  .main{width:100%;max-width:none;padding:18px 18px 24px;min-width:0}
+  .topbar,.mission-strip,.section-heading,.twin-layout,.evidence-strip,.timeline,.metrics,.lower-grid{max-width:100%;min-width:0}
+  .scene-toolbar{height:auto;min-height:49px;flex-wrap:wrap;gap:6px;padding:7px}
+  .mode-switcher{min-width:0;flex:1 1 auto;flex-wrap:wrap}
+  .scene-actions{flex:0 1 auto}
+}
+@media(max-width:700px){.main{padding:11px 10px 18px}.topbar-readout{gap:6px;font-size:8px}.topbar-readout span{display:none}.mission-strip{min-height:68px;padding:10px 12px}.mission-strip strong{font-size:13px}.mission-stats{gap:8px;margin-right:0;font-size:8px}.mission-stats span:nth-child(3){display:none}.scene-toolbar{height:auto;min-height:43px;overflow:visible}.mode-switcher{min-width:0;flex:1;overflow-x:auto;scrollbar-width:none}.mode-switcher::-webkit-scrollbar{display:none}.mode-switcher button{font-size:8px;padding:6px 5px;flex-shrink:0}.scene-actions{flex-shrink:0}.scene-stage{height:340px}.scene-stage:after{inset:15% 10%}.orbit-readout{display:none}.timeline{flex-wrap:wrap;gap:8px}.timeline-track{flex-basis:100%;order:3}.timeline>b{margin-left:auto}.inspector{display:block}}
+
+/* Narrow command layout: keep every mode and action discoverable instead of
+   sacrificing controls to a clipped single row. */
+@media(max-width:520px){
+  .topbar{align-items:flex-start;gap:10px}
+  .topbar-context{min-width:0;flex:1}
+  .desktop-breadcrumb{display:none}
+  .mobile-breadcrumb{display:block;white-space:nowrap}
+  .topbar-readout{flex:0 0 auto;align-items:flex-start;gap:6px}
+  .topbar-readout strong{font-size:8px;line-height:1.25;max-width:70px;white-space:normal}
+  .mission-strip{align-items:flex-start;gap:10px}
+  .mission-stats{display:grid;grid-template-columns:repeat(2,max-content);gap:3px 10px;align-self:center}
+  .mission-stats span{white-space:nowrap}
+  .scene-toolbar{display:grid;grid-template-columns:1fr;gap:5px;padding:7px}
+  .mode-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;overflow:visible}
+  .mode-switcher button{justify-content:center;min-height:29px;width:100%;padding:6px 4px}
+  .scene-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
+  .scene-actions button{justify-content:center;min-height:29px;width:100%}
+}
+
+@media(max-width:700px){
+  .lower-grid{grid-template-columns:minmax(0,1fr)}
+  .lower-grid>.panel{min-width:0;width:100%}
+}
+
+/* Keep the compact breadcrumb hidden until the narrow layout takes over. */
+.mobile-breadcrumb{display:none}
+@media(max-width:520px){.desktop-breadcrumb{display:none}.mobile-breadcrumb{display:block}}
